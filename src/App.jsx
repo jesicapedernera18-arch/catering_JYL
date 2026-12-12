@@ -54,6 +54,45 @@ const WHATSAPP_NUMBER = '5493515131797';
 const DISPLAY_PHONE = '351 513 1797';
 
 // ============================================================================
+// LISTA DE POSTRES Y MESA DULCE CON EMOJIS
+// ============================================================================
+const DESSERT_CATEGORIES = [
+  {
+    title: 'Postres Clásicos y en Vasitos',
+    emoji: '🍨',
+    items: [
+      { name: 'Cheesecake de frutilla', emoji: '🍓' },
+      { name: 'Chocotorta en vasitos', emoji: '🍫' },
+      { name: 'Lemon pie en vasitos', emoji: '🍋' },
+      { name: 'Tiramisú en vasitos', emoji: '☕' },
+      { name: 'Mousse de chocolate', emoji: '🍮' },
+      { name: 'Postre de dulce de leche', emoji: '🍯' }
+    ]
+  },
+  {
+    title: 'Tartas y Mini Tartitas',
+    emoji: '🥧',
+    items: [
+      { name: 'Tartas y mini tartitas', emoji: '✨' },
+      { name: 'Tarta de frutilla', emoji: '🍓' },
+      { name: 'Tarta de durazno', emoji: '🍑' },
+      { name: 'Lemon pie', emoji: '🍋' },
+      { name: 'Tarta de coco y dulce de leche', emoji: '🥥' },
+      { name: 'Mini tartitas surtidas', emoji: '🧁' }
+    ]
+  },
+  {
+    title: 'Bocaditos Dulces',
+    emoji: '🍫',
+    items: [
+      { name: 'Bocaditos dulces', emoji: '🍬' },
+      { name: 'Brownies', emoji: '🟫' },
+      { name: 'Brownies con dulce de leche', emoji: '🍯' }
+    ]
+  }
+];
+
+// ============================================================================
 // CARGA AUTOMÁTICA DE ARCHIVOS DESDE LA CARPETA "images" (FOTOS Y VIDEOS)
 // ============================================================================
 const localImageModules = import.meta.glob(
@@ -460,7 +499,7 @@ export default function App() {
             </a>
           </div>
           <span className="text-amber-300/90 font-semibold">
-            Catering • Patas Flambeadas • Pastas Caseras • Eventos
+            Catering • Patas Flambeadas • Pastas Caseras • Postres • Eventos
           </span>
         </div>
       </div>
@@ -472,12 +511,15 @@ export default function App() {
             <JylLogo darkBg />
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-extrabold text-stone-300">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-extrabold text-stone-300">
             <a href="#inicio" className="hover:text-amber-400 transition-colors">
               Inicio
             </a>
             <a href="#variedades" className="hover:text-amber-400 transition-colors">
               Variedades
+            </a>
+            <a href="#postres" className="hover:text-amber-400 transition-colors">
+              Postres
             </a>
             <a href="#videos" className="hover:text-amber-400 transition-colors">
               Videos
@@ -610,6 +652,75 @@ export default function App() {
       </section>
 
       {/* ==================================================================== */}
+      {/* APARTADO 1.5: POSTRES Y MESA DULCE                                   */}
+      {/* ==================================================================== */}
+      <section
+        id="postres"
+        className="py-20 px-4 sm:px-6 max-w-7xl w-full mx-auto border-t border-stone-800/80"
+      >
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 border-b border-stone-800 pb-6">
+            <div className="space-y-2">
+              <span className="text-xs font-black uppercase tracking-[0.22em] text-amber-400 flex items-center gap-2">
+                <span>🍰</span>
+                <span>Mesa Dulce &amp; Pastelería</span>
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-black text-white">
+                Postres y Delicias Dulces
+              </h2>
+              <p className="text-sm text-stone-400 max-w-2xl">
+                El cierre ideal para tu evento: postres individuales en vasitos, tartas artesanales, mini tartitas y bocaditos dulces preparados de forma casera.
+              </p>
+            </div>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                'Hola JYL Catering! Quiero hacer un pedido de postres.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black self-start md:self-end shadow-lg transition-all inline-flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Hacer Pedido de Postres</span>
+            </a>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {DESSERT_CATEGORIES.map((category, idx) => (
+            <ScrollReveal key={category.title} delay={idx * 100}>
+              <div className="h-full rounded-3xl bg-stone-900/90 border border-stone-800 hover:border-amber-400/50 p-6 sm:p-7 shadow-xl transition-all">
+                <div className="flex items-center gap-3 pb-4 mb-5 border-b border-stone-800">
+                  <span className="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-2xl">
+                    {category.emoji}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black text-amber-400 leading-snug">
+                    {category.title}
+                  </h3>
+                </div>
+
+                <ul className="space-y-3">
+                  {category.items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center gap-3 p-2.5 rounded-2xl bg-stone-950/70 border border-stone-800/80 hover:border-amber-500/30 transition-colors"
+                    >
+                      <span className="text-xl flex-shrink-0" aria-hidden="true">
+                        {item.emoji}
+                      </span>
+                      <span className="text-sm font-bold text-stone-200">
+                        {item.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ==================================================================== */}
       {/* APARTADO 2: VIDEOS DE CATERING Y EVENTOS                             */}
       {/* ==================================================================== */}
       <section
@@ -722,9 +833,9 @@ export default function App() {
                 </div>
                 <div className="p-4 rounded-2xl bg-black/40 border border-stone-800">
                   <ChefHat className="w-5 h-5 text-amber-400 mb-2" />
-                  <h4 className="text-sm font-black text-white">Pastas Caseras</h4>
+                  <h4 className="text-sm font-black text-white">Pastas y Postres</h4>
                   <p className="text-xs text-stone-400 mt-1">
-                    Elaboración artesanal para reuniones y fiestas familiares.
+                    Pastas caseras, vasitos dulces, tartas y brownies.
                   </p>
                 </div>
               </div>
@@ -862,7 +973,7 @@ export default function App() {
                 onChange={(e) =>
                   setContactForm({ ...contactForm, message: e.target.value })
                 }
-                placeholder="Ej. Quisiera consultar por una pata flambeada y bandejeo para un cumpleaños..."
+                placeholder="Ej. Quisiera consultar por una pata flambeada, bandejeo y postres para un cumpleaños..."
                 className="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 text-white text-sm focus:outline-none focus:border-amber-400"
               />
             </div>
